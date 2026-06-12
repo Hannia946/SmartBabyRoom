@@ -11,23 +11,23 @@ from tensorflow import keras
 
 app = Flask(__name__)
 
-print("🔄 Cargando modelo de Red Neuronal...")
+print(" Cargando modelo de Red Neuronal...")
 try:
     with open('model_architecture.json', 'r') as f:
         modelo = keras.models.model_from_json(f.read())
     modelo.load_weights('smart_baby_room_model.weights.h5')
     modelo.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
-    print("✅ Modelo cargado.")
+    print(" Modelo cargado.")
 except Exception as e:
-    print(f"❌ {e}"); modelo = None
+    print(f" {e}"); modelo = None
 
 try:
     scaler = joblib.load('scaler.pkl')
-    print("✅ Scaler cargado.")
+    print("Scaler cargado.")
 except Exception as e:
-    print(f"❌ {e}"); scaler = None
+    print(f" {e}"); scaler = None
 
-# ── Mensajes alineados con la tabla Sección 3 del reporte ────────────────────
+
 ESTADOS = {0: "SEGURO", 1: "ADVERTENCIA", 2: "PELIGRO"}
 
 def obtener_mensaje(clase, luz, humo, distancia, vibracion):
